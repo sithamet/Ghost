@@ -9,7 +9,6 @@ What `mevkh` adds:
 | Path                                          | What it is                                                                |
 | --------------------------------------------- | ------------------------------------------------------------------------- |
 | `.github/workflows/mevkh-deploy.yml`          | Builds the release tarball on push; **Run workflow** also deploys it      |
-| `.github/workflows/mevkh-uptime.yml`          | Checks mevkh.com every 10 min; opens/closes a `downtime` issue            |
 | `deploy/mevkh/`                               | Server side: install script, rollback script, systemd unit                |
 | `scripts/mevkh/link-theme.sh`                 | Links the theme (private repo) into `ghost/content/themes/` for local dev |
 | `scripts/mevkh/disable-upstream-workflows.sh` | Keeps upstream's CI workflows off in this fork                            |
