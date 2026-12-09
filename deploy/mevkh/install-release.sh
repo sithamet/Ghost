@@ -13,7 +13,7 @@
 #   /home/ghost/ghost/current -> releases/<name>
 #   /home/ghost/ghost/backups/                 DB dump taken before every deploy
 #
-# Rollback: bash rollback.sh (switches `current` back to the previous release).
+# Rollback: bash ~/ghost/rollback.sh (switches `current` back to the previous release).
 # Ghost migrates the database on boot, so a rollback across migrations may also
 # need the pre-deploy dump from backups/.
 set -euo pipefail
@@ -32,6 +32,14 @@ log() { printf '\n==> %s\n' "$*"; }
 
 [ -f "$GHOST_ROOT/config.production.json" ] || { echo "No $GHOST_ROOT/config.production.json — is the server set up?" >&2; exit 1; }
 [ -d "$GHOST_ROOT/content" ] || { echo "No $GHOST_ROOT/content" >&2; exit 1; }
+
+# Keep the operating scripts next to the releases: ~/ghost/rollback.sh etc.
+HERE=$(cd "$(dirname "$0")" && pwd)
+for script in install-release.sh rollback.sh; do
+  if [ -f "$HERE/$script" ] && [ "$HERE" != "$GHOST_ROOT" ]; then
+    install -m 755 "$HERE/$script" "$GHOST_ROOT/$script"
+  fi
+done
 
 log "Unpacking $NAME"
 rm -rf "$REL"

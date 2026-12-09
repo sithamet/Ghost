@@ -80,7 +80,7 @@ jobs:
           RELEASE="${VERSION}-$(date -u +%Y%m%d%H%M)-${GITHUB_SHA:0:7}"
           mkdir -p dist
           mv "ghost/ghost-${VERSION}.tgz" "dist/ghost-${RELEASE}.tgz"
-          cp deploy/mevkh/install-release.sh dist/
+          cp deploy/mevkh/install-release.sh deploy/mevkh/rollback.sh dist/
           ls -lh dist
           echo "release=${RELEASE}" >> "$GITHUB_OUTPUT"
 
@@ -120,7 +120,7 @@ jobs:
           VPS_USER: ${{ secrets.VPS_USER }}
         run: |
           ssh -i ~/.ssh/deploy_key "$VPS_USER@$VPS_HOST" 'mkdir -p ~/ghost/incoming'
-          scp -i ~/.ssh/deploy_key dist/ghost-"$RELEASE".tgz dist/install-release.sh "$VPS_USER@$VPS_HOST:ghost/incoming/"
+          scp -i ~/.ssh/deploy_key dist/ghost-"$RELEASE".tgz dist/install-release.sh dist/rollback.sh "$VPS_USER@$VPS_HOST:ghost/incoming/"
 
       - name: Install, switch and restart
         env:

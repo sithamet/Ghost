@@ -1,0 +1,7 @@
+# Optional: run the dev Redis on 6389 when something else already holds 6379.
+#   DEV_COMPOSE_FILES='-f compose.dev.mevkh-redis.yaml' adapters__cache__Redis__port=6389 pnpm dev
+# (same variables work with `pnpm dev:up`)
+services:
+  redis:
+    ports: !override
+      - '127.0.0.1:6389:6379'

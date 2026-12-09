@@ -12,6 +12,7 @@ What `mevkh` adds:
 | `deploy/mevkh/`                               | Server side: install script, rollback script, systemd unit                |
 | `scripts/mevkh/link-theme.sh`                 | Links the theme (private repo) into `ghost/content/themes/` for local dev |
 | `scripts/mevkh/disable-upstream-workflows.sh` | Keeps upstream's CI workflows off in this fork                            |
+| `compose.dev.mevkh-redis.yaml`                | Optional: dev Redis on port 6389 when 6379 is already taken               |
 
 The theme, the operations guide and the server notes live in the private
 `sithamet/mevkh_com` repo. Start there.
