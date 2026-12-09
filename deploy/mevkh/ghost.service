@@ -1,0 +1,37 @@
+# /etc/systemd/system/ghost.service on the mevkh.com server.
+# Install: sudo cp ghost.service /etc/systemd/system/ && sudo systemctl daemon-reload
+#
+# Wants= (not Requires=) mysql: with Requires, an automatic MySQL security
+# update stops Ghost and nothing starts it again. That kept mevkh.com down from
+# 2026-06-03 to 2026-12-09. Ghost reconnects to MySQL on its own after a restart,
+# and Restart=always covers the rest.
+
+[Unit]
+Description=Ghost CMS (mevkh.com)
+Documentation=https://ghost.org/docs
+After=network.target mysql.service
+Wants=mysql.service
+
+[Service]
+Type=simple
+User=ghost
+Group=ghost
+# Ghost reads config.production.json from its working directory.
+WorkingDirectory=/home/ghost/ghost
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node /home/ghost/ghost/current/index.js
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ghost
+
+# Hardening: the process can write only to the content folder.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=/home/ghost/ghost/content
+
+[Install]
+WantedBy=multi-user.target
