@@ -235,3 +235,8 @@ yalc.lock
 .github/instructions/nx.instructions.md
 
 .nx/migrate-runs
+
+# mevkh: never commit secrets
+.secrets/
+*.env
+!.env.example
